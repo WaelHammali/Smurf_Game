@@ -1,0 +1,473 @@
+﻿using SmurfGame.Controls;
+using SmurfGame.Data;
+using SmurfGame.ViewModels;
+using SmurfGame.Services;
+using SmurfGame.Controllers;
+using SmurfGame.Utils;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace SmurfGame
+{
+    /// <summary>
+    /// MainForm - Main game window for SmurfGame
+    /// Responsible for UI display and user interaction
+    /// Delegates business logic to GameController and SmurfService
+    /// </summary>
+    public class MainForm : Form
+    {
+        // UI Controls
+        private Panel pnlGameArea;
+        private SmurfUC _smurfControl;
+        private Label lblSmurfName;
+        private Label lblLevel;
+        private Label lblExperience;
+        private Label lblHealth;
+        private Label lblStatus;
+        private readonly List<Control> _obstacles = new List<Control>();
+
+        // Services and Controllers
+        private SmurfService _smurfService;
+        private GameController _gameController;
+
+        public MainForm()
+        {
+            this.DoubleBuffered = true;
+            InitializeServices();
+            InitializeForm();
+            SubscribeToGameEvents();
+        }
+
+        // ==================== Initialization ====================
+
+        /// <summary>
+        /// Initialize services and controllers
+        /// </summary>
+        private void InitializeServices()
+        {
+            var context = Program.ServiceProvider.GetRequiredService<SmurfGameContext>();
+            _smurfService = new SmurfService(context);
+            _gameController = new GameController();
+        }
+
+        /// <summary>
+        /// Subscribe to game controller events
+        /// </summary>
+        private void SubscribeToGameEvents()
+        {
+            _gameController.OnSmurfLoaded += (s, smurf) => DisplaySmurfInfo(smurf);
+            _gameController.OnGameStatusChanged += (s, status) => UpdateStatusLabel(status);
+            _gameController.OnSmurfStatsChanged += (s, smurf) => DisplaySmurfInfo(smurf);
+        }
+
+        /// <summary>
+        /// Initialize form properties and controls
+        /// </summary>
+        private void InitializeForm()
+        {
+            // Form setup
+            this.Text = "SmurfGame - Smurf Adventure";
+            this.Size = new Size(900, 700);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.KeyPreview = true;
+            this.BackColor = Color.FromArgb(220, 220, 220);
+            this.Icon = SystemIcons.Application;
+
+            // Main title
+            var lblTitle = new Label
+            {
+                Text = "SmurfGame",
+                Location = new Point(15, 10),
+                AutoSize = true,
+                Font = new Font("Arial", 16, FontStyle.Bold),
+                ForeColor = Color.DarkBlue
+            };
+            this.Controls.Add(lblTitle);
+
+            // Game area panel
+            pnlGameArea = new Panel
+            {
+                Name = "pnlGameArea",
+                Location = new Point(15, 45),
+                Size = new Size(600, 500),
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+            this.Controls.Add(pnlGameArea);
+
+            // Create and add Smurf control
+            _smurfControl = new SmurfUC
+            {
+                Location = new Point(50, 50),
+                Size = new Size(32, 32)
+            };
+            _smurfControl.SetGameBounds(new Rectangle(10, 10, 580, 480));
+            pnlGameArea.Controls.Add(_smurfControl);
+
+            // Add sample obstacles for collision testing
+            AddSampleObstacles();
+            _smurfControl.SetObstacles(_obstacles);
+
+            // Right panel - Stats and Controls
+            CreateStatsPanel();
+
+            // Status bar at bottom
+            lblStatus = new Label
+            {
+                Text = "Ready. Load a Smurf to begin!",
+                Location = new Point(15, 555),
+                Size = new Size(870, 25),
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Color.LightYellow,
+                Font = new Font("Arial", 9),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+            this.Controls.Add(lblStatus);
+
+            // Instructions
+            var lblInstructions = new Label
+            {
+                Text = "Use Arrow keys (Up, Down, Left, Right) to move | Avoid obstacles | Complete missions to gain experience",
+                Location = new Point(15, 580),
+                AutoSize = true,
+                Font = new Font("Arial", 9, FontStyle.Italic),
+                ForeColor = Color.DarkGreen
+            };
+            this.Controls.Add(lblInstructions);
+        }
+
+        /// <summary>
+        /// Create right panel with stats and buttons
+        /// </summary>
+        private void CreateStatsPanel()
+        {
+            int x = 625;
+
+            // Stats panel
+            var pnlStats = new GroupBox
+            {
+                Text = "Smurf Stats",
+                Location = new Point(x, 45),
+                Size = new Size(260, 180),
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(pnlStats);
+
+            // Name
+            var lblNameLabel = new Label { Text = "Name:", Location = new Point(10, 25), AutoSize = true };
+            pnlStats.Controls.Add(lblNameLabel);
+            lblSmurfName = new Label { Text = "---", Location = new Point(120, 25), AutoSize = true };
+            pnlStats.Controls.Add(lblSmurfName);
+
+            // Level
+            var lblLevelLabel = new Label { Text = "Level:", Location = new Point(10, 50), AutoSize = true };
+            pnlStats.Controls.Add(lblLevelLabel);
+            lblLevel = new Label { Text = "1", Location = new Point(120, 50), AutoSize = true };
+            pnlStats.Controls.Add(lblLevel);
+
+            // Experience
+            var lblExpLabel = new Label { Text = "Experience:", Location = new Point(10, 75), AutoSize = true };
+            pnlStats.Controls.Add(lblExpLabel);
+            lblExperience = new Label { Text = "0", Location = new Point(120, 75), AutoSize = true };
+            pnlStats.Controls.Add(lblExperience);
+
+            // Health
+            var lblHealthLabel = new Label { Text = "Health:", Location = new Point(10, 100), AutoSize = true };
+            pnlStats.Controls.Add(lblHealthLabel);
+            lblHealth = new Label { Text = "100", Location = new Point(120, 100), AutoSize = true };
+            pnlStats.Controls.Add(lblHealth);
+
+            // Buttons panel
+            var pnlButtons = new GroupBox
+            {
+                Text = "Controls",
+                Location = new Point(x, 235),
+                Size = new Size(260, 310),
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(pnlButtons);
+
+            var btnLoadSmurf = new Button
+            {
+                Text = "Load Smurf",
+                Location = new Point(10, 25),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnLoadSmurf.Click += BtnLoadSmurf_Click;
+            pnlButtons.Controls.Add(btnLoadSmurf);
+
+            var btnStartGame = new Button
+            {
+                Text = "Start Game",
+                Location = new Point(10, 65),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnStartGame.Click += BtnStartGame_Click;
+            pnlButtons.Controls.Add(btnStartGame);
+
+            var btnShowMissions = new Button
+            {
+                Text = "Show Missions",
+                Location = new Point(10, 105),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnShowMissions.Click += BtnShowMissions_Click;
+            pnlButtons.Controls.Add(btnShowMissions);
+
+            var btnAddXP = new Button
+            {
+                Text = "Add 10 XP",
+                Location = new Point(10, 145),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnAddXP.Click += (s, e) => _gameController.AddExperience(10);
+            pnlButtons.Controls.Add(btnAddXP);
+
+            var btnHeal = new Button
+            {
+                Text = "Heal (+20)",
+                Location = new Point(10, 185),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnHeal.Click += (s, e) => _gameController.Heal(20);
+            pnlButtons.Controls.Add(btnHeal);
+
+            var btnDamage = new Button
+            {
+                Text = "Take Damage (-10)",
+                Location = new Point(10, 225),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnDamage.Click += (s, e) => _gameController.DealDamage(10);
+            pnlButtons.Controls.Add(btnDamage);
+
+            var btnReset = new Button
+            {
+                Text = "Reset Position",
+                Location = new Point(10, 265),
+                Size = new Size(240, 35),
+                Font = new Font("Arial", 9)
+            };
+            btnReset.Click += (s, e) => _smurfControl.ResetPosition();
+            pnlButtons.Controls.Add(btnReset);
+        }
+
+        /// <summary>
+        /// Add sample obstacles for collision testing
+        /// </summary>
+        private void AddSampleObstacles()
+        {
+            // Obstacle 1
+            var obstacle1 = new Panel
+            {
+                Name = "obstacle1",
+                BackColor = Color.FromArgb(100, 100, 100),
+                Location = new Point(150, 150),
+                Size = new Size(80, 20),
+                Cursor = Cursors.Default
+            };
+            pnlGameArea.Controls.Add(obstacle1);
+            _obstacles.Add(obstacle1);
+
+            // Obstacle 2
+            var obstacle2 = new Panel
+            {
+                Name = "obstacle2",
+                BackColor = Color.FromArgb(100, 100, 100),
+                Location = new Point(350, 300),
+                Size = new Size(20, 100),
+                Cursor = Cursors.Default
+            };
+            pnlGameArea.Controls.Add(obstacle2);
+            _obstacles.Add(obstacle2);
+
+            // Obstacle 3 (diagonal)
+            var obstacle3 = new Panel
+            {
+                Name = "obstacle3",
+                BackColor = Color.FromArgb(100, 100, 100),
+                Location = new Point(200, 350),
+                Size = new Size(150, 20),
+                Cursor = Cursors.Default
+            };
+            pnlGameArea.Controls.Add(obstacle3);
+            _obstacles.Add(obstacle3);
+        }
+
+        // ==================== Event Handlers ====================
+
+        private void UpdateStatusLabel(string status)
+        {
+            var friendlyMessage = ToFriendlyStatusMessage(status);
+
+            if (InvokeRequired)
+            {
+                this.Invoke(() => lblStatus.Text = friendlyMessage);
+            }
+            else
+            {
+                lblStatus.Text = friendlyMessage;
+            }
+        }
+
+        private string ToFriendlyStatusMessage(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status))
+            {
+                return "Game status updated.";
+            }
+
+            if (status.StartsWith("Game started with ", StringComparison.OrdinalIgnoreCase))
+            {
+                var smurfName = status.Substring("Game started with ".Length).Trim();
+                return $"Adventure started! {smurfName} is ready to move.";
+            }
+
+            if (status.StartsWith("Level up!", StringComparison.OrdinalIgnoreCase))
+            {
+                return $"Great job! {status}";
+            }
+
+            return status switch
+            {
+                "Game initialized" => "Your Smurf is loaded. Press Start Game when ready.",
+                "Game paused" => "Game paused. Press Start again to continue.",
+                "Game resumed" => "Back in action! Keep exploring.",
+                "Game stopped" => "Game stopped. You can start again anytime.",
+                "Cannot start game: No Smurf loaded" => "Please load a Smurf before starting the adventure.",
+                _ => status
+            };
+        }
+
+        private void DisplaySmurfInfo(SmurfViewModel smurf)
+        {
+            if (smurf == null) return;
+
+            lblSmurfName.Text = smurf.Name;
+            lblLevel.Text = smurf.Level.ToString();
+            lblExperience.Text = smurf.Experience.ToString();
+            lblHealth.Text = smurf.Health.ToString();
+        }
+
+        private async void LoadSmurfFromDatabase()
+        {
+            var smurf = await _smurfService.LoadFirstSmurfAsync();
+            if (smurf == null)
+            {
+                smurf = new SmurfViewModel("Papa Smurf", "Leader", 10, 500, 100, true);
+                lblStatus.Text = "No saved Smurf found. Demo Smurf loaded and ready.";
+            }
+
+            _gameController.InitializeGame(smurf, _smurfControl);
+            _smurfControl.Focus();
+        }
+
+        // ==================== Button Click Handlers ====================
+
+        private void BtnLoadSmurf_Click(object sender, EventArgs e)
+        {
+            LoadSmurfFromDatabase();
+            MessageBox.Show($"Loaded successfully: {_gameController.CurrentSmurf?.Name}", "Smurf Loaded", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void BtnStartGame_Click(object sender, EventArgs e)
+        {
+            if (_gameController.CurrentSmurf == null)
+            {
+                MessageBox.Show("Please load a Smurf first!", "No Smurf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            _gameController.StartGame();
+            _smurfControl.StartMovement();
+            _smurfControl.Focus();
+            MessageBox.Show("Game started. Use the Arrow keys (Up, Down, Left, Right) to move.", "Game Started", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private async void BtnShowMissions_Click(object sender, EventArgs e)
+        {
+            if (_gameController.CurrentSmurf == null)
+            {
+                MessageBox.Show("Load a Smurf first!", "No Smurf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var missions = await LoadMissionsForSmurf(_gameController.CurrentSmurf.SmurfId);
+
+            if (missions.Count == 0)
+            {
+                MessageBox.Show("No missions available right now.", "Missions", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var lines = new List<string>
+            {
+                $"{_gameController.CurrentSmurf.Name}'s Missions:",
+                string.Empty
+            };
+
+            foreach (var smurfMission in missions)
+            {
+                var mission = smurfMission.Mission;
+                var enemyNames = mission.Enemies.Any()
+                    ? string.Join(", ", mission.Enemies.Select(e => e.Name))
+                    : "No enemies";
+
+                lines.Add($"• {mission.Title} (Difficulty {mission.Difficulty}, Reward {mission.RewardXp} XP)");
+                lines.Add($"  Status: {smurfMission.Status}");
+                lines.Add($"  Enemies: {enemyNames}");
+                lines.Add($"  Objective: {mission.Description}");
+                lines.Add(string.Empty);
+            }
+
+            MessageBox.Show(string.Join(Environment.NewLine, lines), "Missions and Enemies", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private async Task<List<Models.SmurfMission>> LoadMissionsForSmurf(int smurfId)
+        {
+            await _smurfService.EnsureMissionsForSmurfAsync(smurfId);
+            return await _smurfService.GetSmurfMissionsWithEnemiesAsync(smurfId);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (_gameController.CurrentSmurf == null || !_gameController.IsGameRunning)
+            {
+                return base.ProcessCmdKey(ref msg, keyData);
+            }
+
+            switch (keyData)
+            {
+                case Keys.Up:
+                    _smurfControl.MoveUp();
+                    return true;
+                case Keys.Down:
+                    _smurfControl.MoveDown();
+                    return true;
+                case Keys.Left:
+                    _smurfControl.MoveLeft();
+                    return true;
+                case Keys.Right:
+                    _smurfControl.MoveRight();
+                    return true;
+                default:
+                    return base.ProcessCmdKey(ref msg, keyData);
+            }
+        }
+
+        // ==================== Cleanup ====================
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            _smurfControl?.StopMovement();
+            base.OnFormClosing(e);
+        }
+    }
+
+
+}

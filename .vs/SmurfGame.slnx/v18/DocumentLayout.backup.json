@@ -1,0 +1,774 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\AppData\\Local\\Temp\\oe5kaxmo..sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\check_runtime_state.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:check_runtime_state.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\delete_all_data.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:delete_all_data.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\viewmodels\\missionruntimeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:viewmodels\\missionruntimeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\controllers\\missioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:controllers\\missioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\services\\smurfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:services\\smurfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\controls\\smurfuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:controls\\smurfuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\sqlquery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:sqlquery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.Missions.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.SmurfMissions.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:mainform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:controllers\\gamecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\viewmodels\\enemyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:viewmodels\\enemyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\smurfgame.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:smurfgame.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\data\\smurfgameseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:data\\smurfgameseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\implementation_examples.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:implementation_examples.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\implementation_examples.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:implementation_examples.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\smurfgame.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:smurfgame.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\properties\\resources.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:properties\\resources.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\index.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:index.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\utils\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:utils\\direction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\getting_started.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:getting_started.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\architecture.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:architecture.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\models\\inventoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:models\\inventoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\models\\smurf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:models\\smurf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\models\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:models\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\utils\\missionobjectivetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:utils\\missionobjectivetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\utils\\zonedefinition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:utils\\zonedefinition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\viewmodels\\playablesmurfviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:viewmodels\\playablesmurfviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\controls\\enemyuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:controls\\enemyuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\controls\\collectibleuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:controls\\collectibleuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\helpers\\missionmapbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:helpers\\missionmapbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\services\\enemyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:services\\enemyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\services\\missionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:services\\missionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FRONTEND_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FRONTEND_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\c#\\SmurfGame\\DOCUMENTATION_INDEX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DOCUMENTATION_INDEX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\c#\\SmurfGame\\COMPLETION_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:COMPLETION_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FRONTEND_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\sqlquery2.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:sqlquery2.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\sqlquery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:sqlquery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\check_runtime_state.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:check_runtime_state.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|c:\\users\\haythem\\c#\\smurfgame\\delete_all_data.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{7E6B2479-33CD-7E18-49FD-B002B1E4AE7E}|SmurfGame.csproj|solutionrelative:delete_all_data.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\AppData\\Local\\Temp\\oe5kaxmo..sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HAYTHEM\\AppData\\Local\\Temp\\oe5kaxmo..sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|ResultFrame"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SmurfGame.csproj",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SmurfGame.csproj",
+              "RelativeDocumentMoniker": "SmurfGame.csproj",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SmurfGame.csproj",
+              "RelativeToolTip": "SmurfGame.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-29T12:31:53.449Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SQLQuery2.sql ",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\AppData\\Local\\Temp\\oe5kaxmo..sql",
+              "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\oe5kaxmo..sql",
+              "ToolTip": "SQLQuery2.sql *",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T12:51:33.698Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CHECK_RUNTIME_STATE.sql ",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\CHECK_RUNTIME_STATE.sql",
+              "RelativeDocumentMoniker": "CHECK_RUNTIME_STATE.sql",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\CHECK_RUNTIME_STATE.sql",
+              "RelativeToolTip": "CHECK_RUNTIME_STATE.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:43:43.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DELETE_ALL_DATA.sql ",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\DELETE_ALL_DATA.sql",
+              "RelativeDocumentMoniker": "DELETE_ALL_DATA.sql",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\DELETE_ALL_DATA.sql",
+              "RelativeToolTip": "DELETE_ALL_DATA.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:43:43.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MissionRuntimeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\MissionRuntimeViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MissionRuntimeViewModel.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\MissionRuntimeViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MissionRuntimeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:00.627Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SmurfService.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\SmurfService.cs",
+              "RelativeDocumentMoniker": "Services\\SmurfService.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\SmurfService.cs",
+              "RelativeToolTip": "Services\\SmurfService.cs",
+              "ViewState": "AgIAAJEBAAAAAAAAAAAswMwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T13:12:18.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MissionController.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controllers\\MissionController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MissionController.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controllers\\MissionController.cs",
+              "RelativeToolTip": "Controllers\\MissionController.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAkwF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:24:05.289Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\MainForm.cs",
+              "RelativeToolTip": "MainForm.cs",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAWwKkCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T13:12:43.909Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SmurfUC.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\SmurfUC.cs",
+              "RelativeDocumentMoniker": "Controls\\SmurfUC.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\SmurfUC.cs",
+              "RelativeToolTip": "Controls\\SmurfUC.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAswBECAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T13:47:19.496Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SQLQuery3.sql ",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery3.sql",
+              "RelativeDocumentMoniker": "SQLQuery3.sql",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery3.sql",
+              "RelativeToolTip": "SQLQuery3.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:46:19.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "SQLQuery2.sql",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery2.sql",
+              "RelativeDocumentMoniker": "SQLQuery2.sql",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery2.sql",
+              "RelativeToolTip": "SQLQuery2.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:46:00.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "SQLQuery1.sql",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery1.sql",
+              "RelativeDocumentMoniker": "SQLQuery1.sql",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SQLQuery1.sql",
+              "RelativeToolTip": "SQLQuery1.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:41:27.251Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "dbo.Missions.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.Missions.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.Missions.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:40:11.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "dbo.SmurfMissions.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.SmurfMissions.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/SmurfGameDb/True/SqlTable/dbo.SmurfMissions.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-06T07:39:28.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "README.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\README.md [Preview]",
+              "RelativeToolTip": "README.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-04-06T07:01:44.67Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-04-06T07:00:58.077Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MainForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\MainForm.Designer.cs",
+              "RelativeDocumentMoniker": "MainForm.Designer.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\MainForm.Designer.cs",
+              "RelativeToolTip": "MainForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAEwBYAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T17:14:13.1Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GameController.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controllers\\GameController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GameController.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controllers\\GameController.cs",
+              "RelativeToolTip": "Controllers\\GameController.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAA5wBgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T13:12:34.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "EnemyViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\EnemyViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\EnemyViewModel.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\EnemyViewModel.cs",
+              "RelativeToolTip": "ViewModels\\EnemyViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:00.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "MissionService.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\MissionService.cs",
+              "RelativeDocumentMoniker": "Services\\MissionService.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\MissionService.cs",
+              "RelativeToolTip": "Services\\MissionService.cs",
+              "ViewState": "AgIAAKMAAAAAAAAAAIBJwKoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:55.183Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "EnemyService.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\EnemyService.cs",
+              "RelativeDocumentMoniker": "Services\\EnemyService.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Services\\EnemyService.cs",
+              "RelativeToolTip": "Services\\EnemyService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:55.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "MissionMapBuilder.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Helpers\\MissionMapBuilder.cs",
+              "RelativeDocumentMoniker": "Helpers\\MissionMapBuilder.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Helpers\\MissionMapBuilder.cs",
+              "RelativeToolTip": "Helpers\\MissionMapBuilder.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAEBUwKoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:32.437Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAgwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T11:40:13.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "CollectibleUC.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\CollectibleUC.cs",
+              "RelativeDocumentMoniker": "Controls\\CollectibleUC.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\CollectibleUC.cs",
+              "RelativeToolTip": "Controls\\CollectibleUC.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAIBJwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:14.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "EnemyUC.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\EnemyUC.cs",
+              "RelativeDocumentMoniker": "Controls\\EnemyUC.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Controls\\EnemyUC.cs",
+              "RelativeToolTip": "Controls\\EnemyUC.cs",
+              "ViewState": "AgIAANgAAAAAAAAAAIBJwNwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:14.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "PlayableSmurfViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\PlayableSmurfViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PlayableSmurfViewModel.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ViewModels\\PlayableSmurfViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PlayableSmurfViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:23:00.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ZoneDefinition.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\ZoneDefinition.cs",
+              "RelativeDocumentMoniker": "Utils\\ZoneDefinition.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\ZoneDefinition.cs",
+              "RelativeToolTip": "Utils\\ZoneDefinition.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:22:49.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "MissionObjectiveType.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\MissionObjectiveType.cs",
+              "RelativeDocumentMoniker": "Utils\\MissionObjectiveType.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\MissionObjectiveType.cs",
+              "RelativeToolTip": "Utils\\MissionObjectiveType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:22:49.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SmurfGameSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Data\\SmurfGameSeeder.cs",
+              "RelativeDocumentMoniker": "Data\\SmurfGameSeeder.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Data\\SmurfGameSeeder.cs",
+              "RelativeToolTip": "Data\\SmurfGameSeeder.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAIBJwO0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T15:02:44.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "IMPLEMENTATION_EXAMPLES.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\IMPLEMENTATION_EXAMPLES.md",
+              "RelativeDocumentMoniker": "IMPLEMENTATION_EXAMPLES.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\IMPLEMENTATION_EXAMPLES.md [Preview]",
+              "RelativeToolTip": "IMPLEMENTATION_EXAMPLES.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T15:00:17.906Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IMPLEMENTATION_EXAMPLES.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\IMPLEMENTATION_EXAMPLES.md",
+              "RelativeDocumentMoniker": "IMPLEMENTATION_EXAMPLES.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\IMPLEMENTATION_EXAMPLES.md",
+              "RelativeToolTip": "IMPLEMENTATION_EXAMPLES.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T13:14:55.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "FRONTEND_IMPROVEMENTS.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md",
+              "RelativeDocumentMoniker": "FRONTEND_IMPROVEMENTS.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md [Preview]",
+              "RelativeToolTip": "FRONTEND_IMPROVEMENTS.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T14:43:58.913Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "FRONTEND_IMPROVEMENTS.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md",
+              "RelativeDocumentMoniker": "FRONTEND_IMPROVEMENTS.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_IMPROVEMENTS.md",
+              "RelativeToolTip": "FRONTEND_IMPROVEMENTS.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T14:01:18.047Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "SmurfGame",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SmurfGame.csproj",
+              "RelativeDocumentMoniker": "SmurfGame.csproj",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\SmurfGame.csproj",
+              "RelativeToolTip": "SmurfGame.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-29T14:34:09.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Resources.resx",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Properties\\Resources.resx",
+              "RelativeDocumentMoniker": "Properties\\Resources.resx",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Properties\\Resources.resx",
+              "RelativeToolTip": "Properties\\Resources.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-03-29T14:35:05.999Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "INDEX.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\INDEX.md",
+              "RelativeDocumentMoniker": "INDEX.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\INDEX.md",
+              "RelativeToolTip": "INDEX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T13:17:22.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "DOCUMENTATION_INDEX.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\DOCUMENTATION_INDEX.md",
+              "RelativeDocumentMoniker": "DOCUMENTATION_INDEX.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\DOCUMENTATION_INDEX.md",
+              "RelativeToolTip": "DOCUMENTATION_INDEX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T14:02:30.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Direction.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\Direction.cs",
+              "RelativeDocumentMoniker": "Utils\\Direction.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Utils\\Direction.cs",
+              "RelativeToolTip": "Utils\\Direction.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T13:45:51.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "COMPLETION_SUMMARY.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\COMPLETION_SUMMARY.md",
+              "RelativeDocumentMoniker": "COMPLETION_SUMMARY.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\COMPLETION_SUMMARY.md",
+              "RelativeToolTip": "COMPLETION_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABICAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T13:18:29.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "GETTING_STARTED.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\GETTING_STARTED.md",
+              "RelativeDocumentMoniker": "GETTING_STARTED.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\GETTING_STARTED.md",
+              "RelativeToolTip": "GETTING_STARTED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T13:16:45.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "FRONTEND_GUIDE.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_GUIDE.md",
+              "RelativeDocumentMoniker": "FRONTEND_GUIDE.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\FRONTEND_GUIDE.md",
+              "RelativeToolTip": "FRONTEND_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T12:32:23.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ARCHITECTURE.md",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ARCHITECTURE.md",
+              "RelativeDocumentMoniker": "ARCHITECTURE.md",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\ARCHITECTURE.md",
+              "RelativeToolTip": "ARCHITECTURE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-29T13:14:25.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "InventoryItem.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\InventoryItem.cs",
+              "RelativeDocumentMoniker": "Models\\InventoryItem.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\InventoryItem.cs",
+              "RelativeToolTip": "Models\\InventoryItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T10:53:20.01Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Smurf.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Smurf.cs",
+              "RelativeDocumentMoniker": "Models\\Smurf.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Smurf.cs",
+              "RelativeToolTip": "Models\\Smurf.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T10:53:09.531Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Enemy.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Enemy.cs",
+              "RelativeDocumentMoniker": "Models\\Enemy.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Enemy.cs",
+              "RelativeToolTip": "Models\\Enemy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T10:53:17.84Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Item.cs",
+              "DocumentMoniker": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Item.cs",
+              "RelativeDocumentMoniker": "Models\\Item.cs",
+              "ToolTip": "C:\\Users\\HAYTHEM\\c#\\SmurfGame\\Models\\Item.cs",
+              "RelativeToolTip": "Models\\Item.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T10:53:14.512Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

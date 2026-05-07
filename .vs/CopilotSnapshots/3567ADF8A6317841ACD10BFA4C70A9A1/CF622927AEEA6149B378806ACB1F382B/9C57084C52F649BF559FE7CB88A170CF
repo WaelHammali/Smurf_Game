@@ -1,0 +1,301 @@
+﻿using SmurfGame.Controls;
+using SmurfGame.Data;
+using SmurfGame.ViewModels;
+using SmurfGame.Services;
+using SmurfGame.Controllers;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace SmurfGame
+{
+    /// <summary>
+    /// MainForm - Main game window for SmurfGame
+    /// Responsible for UI display and user interaction
+    /// Delegates business logic to GameController and SmurfService
+    /// </summary>
+    public class MainForm : Form
+    {
+        // UI Controls
+        private SmurfUC _smurfControl;
+        private Label lblSmurfName;
+        private Label lblLevel;
+        private Label lblExperience;
+        private Label lblHealth;
+
+        // Services and Controllers
+        private SmurfService _smurfService;
+        private GameController _gameController;
+
+        public MainForm()
+        {
+            this.DoubleBuffered = true;
+            InitializeServices();
+            InitializeForm();
+            SubscribeToGameEvents();
+        }
+
+        /// <summary>
+        /// Initialize services and controllers
+        /// </summary>
+        private void InitializeServices()
+        {
+            // Get DbContext and create services
+            var context = Program.ServiceProvider.GetRequiredService<SmurfGameContext>();
+            _smurfService = new SmurfService(context);
+            _gameController = new GameController();
+        }
+
+        /// <summary>
+        /// Subscribe to game controller events
+        /// </summary>
+        private void SubscribeToGameEvents()
+        {
+            _gameController.OnSmurfLoaded += (s, smurf) => DisplaySmurfInfo(smurf);
+            _gameController.OnGameStatusChanged += (s, status) => 
+                System.Diagnostics.Debug.WriteLine($"Game Status: {status}");
+            _gameController.OnSmurfStatsChanged += (s, smurf) => DisplaySmurfInfo(smurf);
+            _gameController.OnCollisionDetected += (s, collision) => 
+                System.Diagnostics.Debug.WriteLine($"Collision: {collision}");
+            _gameController.OnMissionUpdate += (s, mission) => 
+                System.Diagnostics.Debug.WriteLine($"Mission: {mission}");
+        }
+
+        /// <summary>
+        /// Initialize form properties and controls
+        /// </summary>
+        private void InitializeForm()
+        {
+            this.Text = "SmurfGame";
+            this.Size = new Size(800, 600);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.KeyPreview = true;
+            this.BackColor = Color.LightGray;
+
+            // Create main panel for game area
+            Panel pnlGameArea = new Panel
+            {
+                Name = "pnlGameArea",
+                Location = new Point(10, 60),
+                Size = new Size(500, 400),
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle
+            };
+            this.Controls.Add(pnlGameArea);
+
+            // Create and add Smurf UserControl to game area
+            _smurfControl = new SmurfUC
+            {
+                Location = new Point(50, 50),
+                Size = new Size(32, 32)
+            };
+            pnlGameArea.Controls.Add(_smurfControl);
+
+            // Create labels for stats
+            Label lblSmurfNameLabel = new Label
+            {
+                Text = "Smurf:",
+                Location = new Point(520, 60),
+                AutoSize = true,
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(lblSmurfNameLabel);
+
+            lblSmurfName = new Label
+            {
+                Name = "lblSmurfName",
+                Text = "---",
+                Location = new Point(580, 60),
+                AutoSize = true,
+                Font = new Font("Arial", 10)
+            };
+            this.Controls.Add(lblSmurfName);
+
+            Label lblLevelLabel = new Label
+            {
+                Text = "Level:",
+                Location = new Point(520, 90),
+                AutoSize = true,
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(lblLevelLabel);
+
+            lblLevel = new Label
+            {
+                Name = "lblLevel",
+                Text = "1",
+                Location = new Point(580, 90),
+                AutoSize = true,
+                Font = new Font("Arial", 10)
+            };
+            this.Controls.Add(lblLevel);
+
+            Label lblExperienceLabel = new Label
+            {
+                Text = "Experience:",
+                Location = new Point(520, 120),
+                AutoSize = true,
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(lblExperienceLabel);
+
+            lblExperience = new Label
+            {
+                Name = "lblExperience",
+                Text = "0",
+                Location = new Point(620, 120),
+                AutoSize = true,
+                Font = new Font("Arial", 10)
+            };
+            this.Controls.Add(lblExperience);
+
+            Label lblHealthLabel = new Label
+            {
+                Text = "Health:",
+                Location = new Point(520, 150),
+                AutoSize = true,
+                Font = new Font("Arial", 10, FontStyle.Bold)
+            };
+            this.Controls.Add(lblHealthLabel);
+
+            lblHealth = new Label
+            {
+                Name = "lblHealth",
+                Text = "100",
+                Location = new Point(600, 150),
+                AutoSize = true,
+                Font = new Font("Arial", 10)
+            };
+            this.Controls.Add(lblHealth);
+
+            // Create buttons
+            Button btnLoadSmurf = new Button
+            {
+                Name = "btnLoadSmurf",
+                Text = "Load Smurf",
+                Location = new Point(520, 200),
+                Size = new Size(100, 40),
+                Font = new Font("Arial", 9)
+            };
+            btnLoadSmurf.Click += BtnLoadSmurf_Click;
+            this.Controls.Add(btnLoadSmurf);
+
+            Button btnStartGame = new Button
+            {
+                Name = "btnStartGame",
+                Text = "Start Game",
+                Location = new Point(630, 200),
+                Size = new Size(100, 40),
+                Font = new Font("Arial", 9)
+            };
+            btnStartGame.Click += BtnStartGame_Click;
+            this.Controls.Add(btnStartGame);
+
+            Button btnShowMissions = new Button
+            {
+                Name = "btnShowMissions",
+                Text = "Show Missions",
+                Location = new Point(520, 250),
+                Size = new Size(210, 40),
+                Font = new Font("Arial", 9)
+            };
+            btnShowMissions.Click += BtnShowMissions_Click;
+            this.Controls.Add(btnShowMissions);
+
+            // Instructions label
+            Label lblInstructions = new Label
+            {
+                Text = "Use arrow keys to move Smurf",
+                Location = new Point(10, 470),
+                AutoSize = true,
+                Font = new Font("Arial", 9, FontStyle.Italic),
+                ForeColor = Color.DarkBlue
+            };
+            this.Controls.Add(lblInstructions);
+        }
+
+        /// <summary>
+        /// Load initial Smurf from database or create default
+        /// </summary>
+        private async void LoadSmurfFromDatabase()
+        {
+            // Load first Smurf from database
+            var smurf = await _smurfService.LoadFirstSmurfAsync();
+
+            // Fallback to demo if no Smurf found
+            if (smurf == null)
+            {
+                smurf = new SmurfViewModel("Papa Smurf", "Leader", 10, 500, 100, true);
+            }
+
+            // Initialize game with loaded Smurf
+            _gameController.InitializeGame(smurf, _smurfControl);
+        }
+
+        /// <summary>
+        /// Update UI labels with Smurf information
+        /// </summary>
+        private void DisplaySmurfInfo(SmurfViewModel smurf)
+        {
+            if (smurf == null) return;
+
+            lblSmurfName.Text = smurf.Name;
+            lblLevel.Text = smurf.Level.ToString();
+            lblExperience.Text = smurf.Experience.ToString();
+            lblHealth.Text = smurf.Health.ToString();
+        }
+
+        /// <summary>
+        /// Handle "Load Smurf" button click
+        /// </summary>
+        private void BtnLoadSmurf_Click(object sender, EventArgs e)
+        {
+            LoadSmurfFromDatabase();
+            _smurfControl.Focus();
+            MessageBox.Show($"Loaded: {_gameController.CurrentSmurf?.Name ?? "Unknown"}", "Smurf Loaded");
+        }
+
+        /// <summary>
+        /// Handle "Start Game" button click
+        /// </summary>
+        private void BtnStartGame_Click(object sender, EventArgs e)
+        {
+            if (_gameController.CurrentSmurf == null)
+            {
+                MessageBox.Show("Please load a Smurf first!", "No Smurf Loaded");
+                return;
+            }
+
+            _gameController.StartGame();
+            _smurfControl.Focus();
+            MessageBox.Show($"Game started with {_gameController.CurrentSmurf.Name}!\n\nUse arrow keys to move.", "Game Started");
+        }
+
+        /// <summary>
+        /// Handle "Show Missions" button click
+        /// </summary>
+        private async void BtnShowMissions_Click(object sender, EventArgs e)
+        {
+            if (_gameController.CurrentSmurf == null)
+            {
+                MessageBox.Show("Load a Smurf first!", "No Smurf Selected");
+                return;
+            }
+
+            var missions = await _smurfService.GetSmurfMissionsAsync(_gameController.CurrentSmurf.SmurfId);
+            var missionCount = missions.Count;
+            MessageBox.Show($"Assigned missions: {missionCount}", "Smurf Missions");
+        }
+
+        /// <summary>
+        /// Override ProcessCmdKey to forward arrow keys to SmurfUC
+        /// </summary>
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (_smurfControl != null && (keyData == Keys.Up || keyData == Keys.Down || keyData == Keys.Left || keyData == Keys.Right))
+            {
+                return _smurfControl.HandleKeyInput(keyData);
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+    }
+}

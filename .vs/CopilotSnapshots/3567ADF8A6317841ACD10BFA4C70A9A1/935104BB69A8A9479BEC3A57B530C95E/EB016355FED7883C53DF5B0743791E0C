@@ -1,0 +1,238 @@
+﻿using SmurfGame.Data;
+using SmurfGame.Models;
+using SmurfGame.ViewModels;
+using Microsoft.EntityFrameworkCore;
+
+namespace SmurfGame.Services
+{
+    /// <summary>
+    /// SmurfService - Service layer for all Smurf-related database operations
+    /// Handles loading, saving, and querying Smurf data
+    /// </summary>
+    public class SmurfService
+    {
+        private readonly SmurfGameContext _context;
+
+        public SmurfService(SmurfGameContext context)
+        {
+            _context = context ?? throw new ArgumentNullException(nameof(context));
+        }
+
+        /// <summary>
+        /// Load a Smurf by ID from database
+        /// </summary>
+        public async Task<SmurfViewModel?> LoadSmurfByIdAsync(int smurfId)
+        {
+            try
+            {
+                var smurf = await _context.Smurfs
+                    .Include(s => s.Village)
+                    .Include(s => s.InventoryItems)
+                    .Include(s => s.SmurfMissions)
+                    .FirstOrDefaultAsync(s => s.SmurfId == smurfId);
+
+                return smurf != null ? MapToViewModel(smurf) : null;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading Smurf by ID: {ex.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Load the first Smurf from database (for demo purposes)
+        /// </summary>
+        public async Task<SmurfViewModel?> LoadFirstSmurfAsync()
+        {
+            try
+            {
+                var smurf = await _context.Smurfs
+                    .Include(s => s.Village)
+                    .Include(s => s.InventoryItems)
+                    .Include(s => s.SmurfMissions)
+                    .FirstOrDefaultAsync();
+
+                return smurf != null ? MapToViewModel(smurf) : null;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading first Smurf: {ex.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Load all Smurfs from database
+        /// </summary>
+        public async Task<List<SmurfViewModel>> LoadAllSmurfsAsync()
+        {
+            try
+            {
+                var smurfs = await _context.Smurfs
+                    .Include(s => s.Village)
+                    .Include(s => s.InventoryItems)
+                    .ToListAsync();
+
+                return smurfs.Select(MapToViewModel).ToList();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading all Smurfs: {ex.Message}");
+                return new List<SmurfViewModel>();
+            }
+        }
+
+        /// <summary>
+        /// Load all Smurfs for a specific Village
+        /// </summary>
+        public async Task<List<SmurfViewModel>> LoadSmurfsByVillageAsync(int villageId)
+        {
+            try
+            {
+                var smurfs = await _context.Smurfs
+                    .Where(s => s.VillageId == villageId)
+                    .Include(s => s.Village)
+                    .ToListAsync();
+
+                return smurfs.Select(MapToViewModel).ToList();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading Smurfs by village: {ex.Message}");
+                return new List<SmurfViewModel>();
+            }
+        }
+
+        /// <summary>
+        /// Save Smurf changes back to database
+        /// </summary>
+        public async Task<bool> SaveSmurfAsync(SmurfViewModel viewModel)
+        {
+            try
+            {
+                var smurf = await _context.Smurfs.FindAsync(viewModel.SmurfId);
+                if (smurf == null) return false;
+
+                smurf.Name = viewModel.Name;
+                smurf.Level = viewModel.Level;
+                smurf.Experience = viewModel.Experience;
+                smurf.Health = viewModel.Health;
+                smurf.IsLeader = viewModel.IsLeader;
+
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error saving Smurf: {ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Add experience to a Smurf and handle level ups
+        /// </summary>
+        public async Task<bool> AddExperienceAsync(int smurfId, int xpAmount)
+        {
+            try
+            {
+                var smurf = await _context.Smurfs.FindAsync(smurfId);
+                if (smurf == null) return false;
+
+                smurf.Experience += xpAmount;
+
+                // Check for level up (100 XP per level)
+                while (smurf.Experience >= 100 && smurf.Level < 100)
+                {
+                    smurf.Experience -= 100;
+                    smurf.Level++;
+                }
+
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error adding experience: {ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Update Smurf health
+        /// </summary>
+        public async Task<bool> UpdateHealthAsync(int smurfId, int newHealth)
+        {
+            try
+            {
+                var smurf = await _context.Smurfs.FindAsync(smurfId);
+                if (smurf == null) return false;
+
+                smurf.Health = Math.Clamp(newHealth, 0, 100);
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error updating health: {ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Get Smurf inventory items
+        /// </summary>
+        public async Task<List<InventoryItem>> GetSmurfInventoryAsync(int smurfId)
+        {
+            try
+            {
+                return await _context.InventoryItems
+                    .Where(ii => ii.SmurfId == smurfId)
+                    .Include(ii => ii.Item)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading inventory: {ex.Message}");
+                return new List<InventoryItem>();
+            }
+        }
+
+        /// <summary>
+        /// Get Smurf missions
+        /// </summary>
+        public async Task<List<SmurfMission>> GetSmurfMissionsAsync(int smurfId)
+        {
+            try
+            {
+                return await _context.SmurfMissions
+                    .Where(sm => sm.SmurfId == smurfId)
+                    .Include(sm => sm.Mission)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading missions: {ex.Message}");
+                return new List<SmurfMission>();
+            }
+        }
+
+        /// <summary>
+        /// Map Smurf entity to ViewModel
+        /// </summary>
+        private SmurfViewModel MapToViewModel(Smurf smurf)
+        {
+            return new SmurfViewModel
+            {
+                SmurfId = smurf.SmurfId,
+                Name = smurf.Name,
+                Role = smurf.Role,
+                Level = smurf.Level,
+                Experience = smurf.Experience,
+                Health = smurf.Health,
+                IsLeader = smurf.IsLeader
+            };
+        }
+    }
+}

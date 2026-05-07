@@ -1,0 +1,359 @@
+﻿using SmurfGame.Utils;
+
+namespace SmurfGame.Controls
+{
+    /// <summary>
+    /// SmurfUC - UserControl for displaying and moving the Smurf character
+    /// Features: 4 directional sprites, smooth timer-based movement, real images with fallback, boundary checking
+    /// </summary>
+    public class SmurfUC : UserControl
+    {
+        // PictureBox controls for each direction (superposed at same location)
+        private PictureBox pbUp;
+        private PictureBox pbDown;
+        private PictureBox pbLeft;
+        private PictureBox pbRight;
+
+        // Movement and state
+        private int _movementSpeed = 10;
+        private Direction _currentDirection = Direction.Down;
+        private Rectangle _gameAreaBounds = Rectangle.Empty;
+        private Timer _movementTimer;
+        private bool _isMoving = false;
+
+        // Keyboard state tracking
+        private bool _keyUpPressed = false;
+        private bool _keyDownPressed = false;
+        private bool _keyLeftPressed = false;
+        private bool _keyRightPressed = false;
+
+        // Events for UI integration
+        public event EventHandler<Point>? PositionChanged;
+        public event EventHandler<Direction>? DirectionChanged;
+        public event EventHandler<string>? CollisionDetected;
+
+        public SmurfUC()
+        {
+            this.DoubleBuffered = true;
+            this.Size = new Size(32, 32);
+            this.BackColor = Color.Transparent;
+            
+            InitializePictureBoxes();
+            InitializeMovementTimer();
+            SetDefaultDirection();
+        }
+
+        // ==================== Initialization ====================
+
+        private void InitializePictureBoxes()
+        {
+            // Create 4 superposed PictureBoxes (one for each direction)
+            pbUp = CreateDirectionPictureBox("pbUp");
+            pbDown = CreateDirectionPictureBox("pbDown");
+            pbLeft = CreateDirectionPictureBox("pbLeft");
+            pbRight = CreateDirectionPictureBox("pbRight");
+
+            this.Controls.Add(pbUp);
+            this.Controls.Add(pbDown);
+            this.Controls.Add(pbLeft);
+            this.Controls.Add(pbRight);
+
+            // Load sprite images from resources or fallback
+            LoadSpriteImages();
+        }
+
+        private PictureBox CreateDirectionPictureBox(string name)
+        {
+            return new PictureBox
+            {
+                Name = name,
+                Location = new Point(0, 0),
+                Size = new Size(32, 32),
+                Visible = false,
+                SizeMode = PictureBoxSizeMode.StretchImage,
+                BackColor = Color.Transparent
+            };
+        }
+
+        private void LoadSpriteImages()
+        {
+            pbUp.Image = LoadImage("smurf_up", Color.Blue);
+            pbDown.Image = LoadImage("smurf_down", Color.Red);
+            pbLeft.Image = LoadImage("smurf_left", Color.Green);
+            pbRight.Image = LoadImage("smurf_right", Color.Yellow);
+        }
+
+        private Image LoadImage(string resourceName, Color fallbackColor)
+        {
+            try
+            {
+                // Try to load from project resources first
+                try
+                {
+                    var resource = Properties.Resources.ResourceManager?.GetObject(resourceName);
+                    if (resource is Image image)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"✓ Loaded {resourceName} from resources");
+                        return image;
+                    }
+                }
+                catch { }
+
+                // Try to load from Images folder
+                string imagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", $"{resourceName}.png");
+                if (File.Exists(imagePath))
+                {
+                    System.Diagnostics.Debug.WriteLine($"✓ Loaded {resourceName} from file: {imagePath}");
+                    return Image.FromFile(imagePath);
+                }
+
+                // Fallback to colored placeholder
+                System.Diagnostics.Debug.WriteLine($"⚠ Using placeholder for {resourceName}");
+                var bitmap = new Bitmap(32, 32);
+                using (var g = Graphics.FromImage(bitmap))
+                {
+                    g.Clear(fallbackColor);
+                }
+                return bitmap;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"✗ Error loading {resourceName}: {ex.Message}");
+                var bitmap = new Bitmap(32, 32);
+                using (var g = Graphics.FromImage(bitmap))
+                {
+                    g.Clear(fallbackColor);
+                }
+                return bitmap;
+            }
+        }
+
+        private void InitializeMovementTimer()
+        {
+            _movementTimer = new Timer
+            {
+                Interval = 20 // 50 FPS for smooth movement
+            };
+            _movementTimer.Tick += (s, e) => ProcessMovementInput();
+        }
+
+        private void SetDefaultDirection()
+        {
+            ShowDirection(Direction.Down);
+        }
+
+        // ==================== Properties ====================
+
+        public int MovementSpeed
+        {
+            get => _movementSpeed;
+            set => _movementSpeed = Math.Max(1, value);
+        }
+
+        public Direction CurrentDirection => _currentDirection;
+
+        public bool IsMoving => _isMoving;
+
+        // ==================== Public Methods ====================
+
+        public void SetGameBounds(Rectangle bounds)
+        {
+            _gameAreaBounds = bounds;
+        }
+
+        public void ShowDirection(Direction direction)
+        {
+            HideAllPictureBoxes();
+
+            switch (direction)
+            {
+                case Direction.Up: pbUp.Visible = true; break;
+                case Direction.Down: pbDown.Visible = true; break;
+                case Direction.Left: pbLeft.Visible = true; break;
+                case Direction.Right: pbRight.Visible = true; break;
+            }
+
+            _currentDirection = direction;
+            DirectionChanged?.Invoke(this, direction);
+        }
+
+        public void SetDirection(Direction direction)
+        {
+            ShowDirection(direction);
+        }
+
+        public void HideAllPictureBoxes()
+        {
+            pbUp.Visible = false;
+            pbDown.Visible = false;
+            pbLeft.Visible = false;
+            pbRight.Visible = false;
+        }
+
+        public void SyncPositions()
+        {
+            pbUp.Location = Point.Empty;
+            pbDown.Location = Point.Empty;
+            pbLeft.Location = Point.Empty;
+            pbRight.Location = Point.Empty;
+        }
+
+        // ==================== Movement Methods ====================
+
+        public void MoveUp()
+        {
+            if (CanMoveUp())
+            {
+                this.Top -= _movementSpeed;
+                ShowDirection(Direction.Up);
+                OnPositionChanged();
+            }
+        }
+
+        public void MoveDown()
+        {
+            if (CanMoveDown())
+            {
+                this.Top += _movementSpeed;
+                ShowDirection(Direction.Down);
+                OnPositionChanged();
+            }
+        }
+
+        public void MoveLeft()
+        {
+            if (CanMoveLeft())
+            {
+                this.Left -= _movementSpeed;
+                ShowDirection(Direction.Left);
+                OnPositionChanged();
+            }
+        }
+
+        public void MoveRight()
+        {
+            if (CanMoveRight())
+            {
+                this.Left += _movementSpeed;
+                ShowDirection(Direction.Right);
+                OnPositionChanged();
+            }
+        }
+
+        private bool CanMoveUp() => _gameAreaBounds.IsEmpty || this.Top > _gameAreaBounds.Top;
+        private bool CanMoveDown() => _gameAreaBounds.IsEmpty || this.Bottom < _gameAreaBounds.Bottom;
+        private bool CanMoveLeft() => _gameAreaBounds.IsEmpty || this.Left > _gameAreaBounds.Left;
+        private bool CanMoveRight() => _gameAreaBounds.IsEmpty || this.Right < _gameAreaBounds.Right;
+
+        private void OnPositionChanged()
+        {
+            _isMoving = true;
+            PositionChanged?.Invoke(this, this.Location);
+        }
+
+        // ==================== State Management ====================
+
+        public void ResetPosition()
+        {
+            this.Location = new Point(50, 50);
+            ShowDirection(Direction.Down);
+            _isMoving = false;
+        }
+
+        public void StartMovement()
+        {
+            if (!_movementTimer.Enabled)
+                _movementTimer.Start();
+        }
+
+        public void StopMovement()
+        {
+            _movementTimer.Stop();
+            _isMoving = false;
+            ResetKeyState();
+        }
+
+        private void ResetKeyState()
+        {
+            _keyUpPressed = false;
+            _keyDownPressed = false;
+            _keyLeftPressed = false;
+            _keyRightPressed = false;
+        }
+
+        // ==================== Collision Detection ====================
+
+        public bool CheckCollision(Control obstacle)
+        {
+            if (obstacle == null) return false;
+            return this.Bounds.IntersectsWith(obstacle.Bounds);
+        }
+
+        public bool CheckCollisionAt(Point testPosition)
+        {
+            var testRect = new Rectangle(testPosition, this.Size);
+            return testRect.IntersectsWith(_gameAreaBounds);
+        }
+
+        // ==================== Keyboard Input ====================
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.Up:
+                    _keyUpPressed = true;
+                    e.Handled = true;
+                    break;
+                case Keys.Down:
+                    _keyDownPressed = true;
+                    e.Handled = true;
+                    break;
+                case Keys.Left:
+                    _keyLeftPressed = true;
+                    e.Handled = true;
+                    break;
+                case Keys.Right:
+                    _keyRightPressed = true;
+                    e.Handled = true;
+                    break;
+            }
+            base.OnKeyDown(e);
+        }
+
+        protected override void OnKeyUp(KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.Up: _keyUpPressed = false; e.Handled = true; break;
+                case Keys.Down: _keyDownPressed = false; e.Handled = true; break;
+                case Keys.Left: _keyLeftPressed = false; e.Handled = true; break;
+                case Keys.Right: _keyRightPressed = false; e.Handled = true; break;
+            }
+            base.OnKeyUp(e);
+        }
+
+        private void ProcessMovementInput()
+        {
+            if (_keyUpPressed) MoveUp();
+            if (_keyDownPressed) MoveDown();
+            if (_keyLeftPressed) MoveLeft();
+            if (_keyRightPressed) MoveRight();
+        }
+
+        // ==================== Resource Cleanup ====================
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _movementTimer?.Dispose();
+                pbUp?.Image?.Dispose();
+                pbDown?.Image?.Dispose();
+                pbLeft?.Image?.Dispose();
+                pbRight?.Image?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
+}
